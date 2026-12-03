@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Rocket Orbit Linked List</title>
+
+<style>
+    * {
+        box-sizing: border-box;
+    }
+
+    body {
+        margin: 0;
+        min-height: 100vh;
+        font-family: Arial, sans-serif;
+        background:
+            radial-gradient(circle at center, #10243d 0%, #03070d 65%);
+        color: white;
+        padding: 25px;
+    }
+
+    h1 {
+        text-align: center;
+        color: #4ddcff;
+        text-shadow: 0 0 15px #00bfff;
+    }
+
+    .subtitle {
+        text-align: center;
+        color: #a9c7df;
+        margin-bottom: 25px;
+    }
+
+    .controls {
+        display: flex;
+        justify-content: center;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin-bottom: 25px;
+    }
+
+    button {
+        border: 1px solid #4ddcff;
+        background: #071522;
+        color: #4ddcff;
+        padding: 10px 18px;
+        border-radius: 8px;
+        cursor: pointer;
+        font-weight: bold;
+    }
+
+    button:hover {
+        background: #103650;
+        box-shadow: 0 0 15px #00bfff;
+    }
+
+    .orbit {
+        width: 250px;
+        height: 250px;
+        border: 2px solid #315a75;
+        border-radius: 50%;
+        margin: 0 auto 30px;
+        position: relative;
+        box-shadow:
+            0 0 30px rgba(0, 180, 255, 0.25),
+            inset 0 0 30px rgba(0, 180, 255, 0.15);
+    }
+
+    .earth {
+        width: 75px;
+        height: 75px;
+        border-radius: 50%;
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+        background:
+            radial-gradient(circle at 35% 30%, #4fa7ff, #07528c 60%, #032b4b);
+        box-shadow: 0 0 35px #168cff;
+    }
+
+    .rocket {
+        width: 18px;
+        height: 18px;
+        border-radius: 50%;
+        background: #ffcc33;
+        box-shadow:
+            0 0 10px #ffcc33,
+            0 0 25px #ff6600;
+        position: absolute;
+        left: 50%;
+        top: 0;
+        transform: translate(-50%, -50%);
+        transition: all 0.5s linear;
+    }
+
+    .rocket::after {
+        content: "";
+        position: absolute;
+        width: 5px;
+        height: 12px;
+        background: #ff5e00;
+        left: 6px;
+        top: 14px;
+        border-radius: 50%;
+    }
+
+    .orbit-info {
+        text-align: center;
+        color: #8fdcff;
+        margin-bottom: 20px;
+    }
+
+    .linked-list {
+        display: flex;
+        gap: 12px;
+        overflow-x: auto;
+        padding: 15px;
+        margin-bottom: 25px;
+    }
+
+    .node {
+        min-width: 170px;
+        background: rgba(5, 18, 31, 0.95);
+        border: 1px solid #214d68;
+        border-radius: 12px;
+        padding: 15px;
+        position: relative;
+        transition: 0.3s;
+    }
+
+    .node::after {
+        content: "→";
+        position: absolute;
+        right: -20px;
+        top: 45%;
+        color: #4ddcff;
+        font-size: 25px;
+    }
+
+    .node:last-child::after {
+        content: "NULL";
+        font-size: 12px;
+        right: -42px;
+        top: 48%;
+    }
+
+    .node.active {
+        border-color: #ffcc33;
+        box-shadow:
+            0 0 20px rgba(255, 204, 51, 0.7);
+        transform: translateY(-8px);
+    }
+
+    .node h3 {
+        color: #4ddcff;
+        margin-top: 0;
+    }
+
+    .node.active h3 {
+        color: #ffcc33;
+    }
+
+    .data {
+        font-size: 13px;
+        line-height: 1.7;
+        color: #c9e8f7;
+    }
+
+    .dashboard {
+        max-width: 900px;
+        margin: auto;
+        background: rgba(3, 12, 22, 0.9);
+        border: 1px solid #214d68;
+        border-radius: 15px;
+        padding: 20px;
+    }
+
+    .dashboard h2 {
+        color: #ffcc33;
+    }
+
+    .metrics {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 12px;
+    }
+
+    .metric {
+        background: #071522;
+        border: 1px solid #214d68;
+        border-radius: 10px;
+        padding: 15px;
+        text-align: center;
+    }
+
+    .metric span {
+        display: block;
+        font-size: 12px;
+        color: #8caec3;
+    }
+
+    .metric strong {
+        display: block;
+        margin-top: 8px;
+        color: #4ddcff;
+        font-size: 18px;
+    }
+
+    @media (max-width: 700px) {
+        .metrics {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        .orbit {
+            width: 200px;
+            height: 200px;
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<h1>🚀 ROCKET ORBIT LINKED LIST</h1>
+
+<div class="subtitle">
+    24 Timestamp Nodes • Earth Orbit Mission • JavaScript Linked List
+</div>
+
+<div class="controls">
+    <button onclick="startMission()">▶ Start</button>
+    <button onclick="pauseMission()">⏸ Pause</button>
+    <button onclick="nextTimestamp()">⏭ Next Timestamp</button>
+    <button onclick="resetMission()">↻ Reset</button>
+</div>
+
+<div class="orbit">
+
+    <div class="earth"></div>
+
+    <div id="rocket" class="rocket"></div>
+
+</div>
+
+<div id="orbitInfo" class="orbit-info">
+    Timestamp 01 / 24
+</div>
+
+<div id="linkedList" class="linked-list"></div>
+
+<div class="dashboard">
+
+    <h2>🚀 Current Rocket Telemetry</h2>
+
+    <div class="metrics">
+
+        <div class="metric">
+            <span>Timestamp</span>
+            <strong id="timeValue">00:00:00</strong>
+        </div>
+
+        <div class="metric">
+            <span>Altitude</span>
+            <strong id="altitudeValue">400 km</strong>
+        </div>
+
+        <div class="metric">
+            <span>Velocity</span>
+            <strong id="velocityValue">7.66 km/s</strong>
+        </div>
+
+        <div class="metric">
+            <span>Orbit Phase</span>
+            <strong id="phaseValue">Launch</strong>
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+/*
+=========================================================
+ROCKET ORBIT LINKED LIST
+=========================================================
+
+Each timestamp is stored inside a Linked List node.
+
+Node structure:
+
+    data
+      |
+      v
+    next
+
+Example:
+
+[00:00] -> [00:10] -> [00:20] -> ... -> [03:50] -> NULL
+*/
+
+// ------------------------------------------------------
+// LINKED LIST NODE
+// ------------------------------------------------------
+
+class Node {
+
+    constructor(data) {
+
+        this.data = data;
+
+        this.next = null;
+
+    }
+
+}
+
+
+// ------------------------------------------------------
+// LINKED LIST CLASS
+// ------------------------------------------------------
+
+class LinkedList {
+
+    constructor() {
+
+        this.head = null;
+
+        this.tail = null;
+
+        this.size = 0;
+
+    }
+
+
+    // Add a new timestamp to the end
+    append(data) {
+
+        const newNode = new Node(data);
+
+        if (this.head === null) {
+
+            this.head = newNode;
+
+            this.tail = newNode;
+
+        } else {
+
+            this.tail.next = newNode;
+
+            this.tail = newNode;
+
+        }
+
+        this.size++;
+
+    }
+
+
+    // Convert linked list into an array
+    toArray() {
+
+        const result = [];
+
+        let current = this.head;
+
+        while (current !== null) {
+
+            result.push(current.data);
+
+            current = current.next;
+
+        }
+
+        return result;
+
+    }
+
+}
+
+
+// ------------------------------------------------------
+// CREATE THE ROCKET LINKED LIST
+// ------------------------------------------------------
+
+const rocketList = new LinkedList();
+
+
+// 24 timestamps
+const timestamps = [
+    "00:00:00",
+    "00:10:00",
+    "00:20:00",
+    "00:30:00",
+    "00:40:00",
+    "00:50:00",
+    "01:00:00",
+    "01:10:00",
+    "01:20:00",
+    "01:30:00",
+    "01:40:00",
+    "01:50:00",
+    "02:00:00",
+    "02:10:00",
+    "02:20:00",
+    "02:30:00",
+    "02:40:00",
+    "02:50:00",
+    "03:00:00",
+    "03:10:00",
+    "03:20:00",
+    "03:30:00",
+    "03:40:00",
+    "03:50:00"
+];
+
+
+// Orbit phases
+const phases = [
+    "Orbit Insertion",
+    "Ascending",
+    "Ascending",
+    "Ascending",
+    "Cruising",
+    "Cruising",
+    "Cruising",
+    "Cruising",
+    "Equatorial Pass",
+    "Equatorial Pass",
+    "Cruising",
+    "Cruising",
+    "Orbit Peak",
+    "Orbit Peak",
+    "Descending",
+    "Descending",
+    "Descending",
+    "Cruising",
+    "Cruising",
+    "Cruising",
+    "Night Pass",
+    "Night Pass",
+    "Orbit Complete",
+    "Mission Hold"
+];
+
+
+// Create 24 nodes
+for (let i = 0; i < 24; i++) {
+
+    rocketList.append({
+
+        id: i + 1,
+
+        timestamp: timestamps[i],
+
+        altitude: 400 + Math.round(Math.sin(i / 24 * Math.PI * 2) * 35),
+
+        velocity: (
+            7.66 + Math.sin(i / 24 * Math.PI * 2) * 0.08
+        ).toFixed(2),
+
+        phase: phases[i]
+
+    });
+
+}
+
+
+// ------------------------------------------------------
+// DISPLAY LINKED LIST
+// ------------------------------------------------------
+
+const linkedListContainer =
+    document.getElementById("linkedList");
+
+
+function renderLinkedList(activeIndex) {
+
+    linkedListContainer.innerHTML = "";
+
+    const nodes = rocketList.toArray();
+
+    nodes.forEach((data, index) => {
+
+        const node = document.createElement("div");
+
+        node.className = "node";
+
+        if (index === activeIndex) {
+
+            node.classList.add("active");
+
+        }
+
+        node.innerHTML = `
+
+            <h3>Node ${data.id}</h3>
+
+            <div class="data">
+
+                <b>Timestamp:</b>
+                ${data.timestamp}
+
+                <br>
+
+                <b>Altitude:</b>
+                ${data.altitude} km
+
+                <br>
+
+                <b>Velocity:</b>
+                ${data.velocity} km/s
+
+                <br>
+
+                <b>Phase:</b>
+                ${data.phase}
+
+                <br><br>
+
+                <b>next:</b>
+                ${index === nodes.length - 1
+                    ? "NULL"
+                    : "Node " + (data.id + 1)}
+
+            </div>
+
+        `;
+
+        linkedListContainer.appendChild(node);
+
+    });
+
+}
+
+
+// ------------------------------------------------------
+// CURRENT NODE
+// ------------------------------------------------------
+
+let currentIndex = 0;
+
+
+// ------------------------------------------------------
+// UPDATE TELEMETRY
+// ------------------------------------------------------
+
+function updateTelemetry() {
+
+    const data = rocketList.toArray()[currentIndex];
+
+    document.getElementById("timeValue")
+        .textContent = data.timestamp;
+
+    document.getElementById("altitudeValue")
+        .textContent = data.altitude + " km";
+
+    document.getElementById("velocityValue")
+        .textContent = data.velocity + " km/s";
+
+    document.getElementById("phaseValue")
+        .textContent = data.phase;
+
+    document.getElementById("orbitInfo")
+        .textContent =
+        `Timestamp ${data.id} / 24 — ${data.phase}`;
+
+    renderLinkedList(currentIndex);
+
+    updateRocketPosition();
+
+}
+
+
+// ------------------------------------------------------
+// MOVE ROCKET AROUND EARTH
+// ------------------------------------------------------
+
+function updateRocketPosition() {
+
+    const rocket =
+        document.getElementById("rocket");
+
+    const angle =
+        (currentIndex / 24) * Math.PI * 2;
+
+    const radius = 120;
+
+    const x =
+        Math.cos(angle) * radius;
+
+    const y =
+        Math.sin(angle) * radius;
+
+    rocket.style.left =
+        `calc(50% + ${x}px)`;
+
+    rocket.style.top =
+        `calc(50% + ${y}px)`;
+
+}
+
+
+// ------------------------------------------------------
+// NEXT TIMESTAMP
+// ------------------------------------------------------
+
+function nextTimestamp() {
+
+    currentIndex++;
+
+    if (currentIndex >= 24) {
+
+        currentIndex = 0;
+
+    }
+
+    updateTelemetry();
+
+}
+
+
+// ------------------------------------------------------
+// START MISSION
+// ------------------------------------------------------
+
+let missionTimer = null;
+
+
+function startMission() {
+
+    if (missionTimer !== null) {
+
+        return;
+
+    }
+
+    missionTimer = setInterval(() => {
+
+        nextTimestamp();
+
+    }, 1000);
+
+}
+
+
+// ------------------------------------------------------
+// PAUSE MISSION
+// ------------------------------------------------------
+
+function pauseMission() {
+
+    clearInterval(missionTimer);
+
+    missionTimer = null;
+
+}
+
+
+// ------------------------------------------------------
+// RESET MISSION
+// ------------------------------------------------------
+
+function resetMission() {
+
+    pauseMission();
+
+    currentIndex = 0;
+
+    updateTelemetry();
+
+}
+
+
+// ------------------------------------------------------
+// INITIAL DISPLAY
+// ------------------------------------------------------
+
+updateTelemetry();
+
+</script>
+
+</body>
+</html>
