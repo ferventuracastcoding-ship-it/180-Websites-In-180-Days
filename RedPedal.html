@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RED PETAL | Gothic Flower Boutique</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Inter:wght@300;400;600;700&display=swap');
+
+:root {
+    --black: #080808;
+    --black2: #101010;
+    --black3: #171717;
+    --black4: #222222;
+    --red: #a60020;
+    --red2: #d10b32;
+    --white: #f5eeee;
+    --gray: #999;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'Inter', sans-serif;
+}
+
+/* NAVIGATION */
+
+nav {
+    height: 80px;
+    padding: 0 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #090909;
+    border-bottom: 1px solid #292020;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    font-family: 'Cinzel', serif;
+    font-size: 26px;
+    font-weight: 900;
+    letter-spacing: 4px;
+    color: #e20b36;
+}
+
+.logo span {
+    color: white;
+}
+
+.nav-links {
+    display: flex;
+    gap: 35px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #ccc;
+    font-size: 12px;
+    letter-spacing: 2px;
+    transition: .3s;
+}
+
+.nav-links a:hover {
+    color: var(--red2);
+}
+
+.cart {
+    background: var(--red);
+    border: none;
+    color: white;
+    padding: 12px 20px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+/* HERO */
+
+.hero {
+    min-height: 550px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    padding: 70px 9%;
+    background:
+    linear-gradient(90deg,
+    rgba(0,0,0,.96) 0%,
+    rgba(0,0,0,.72) 45%,
+    rgba(0,0,0,.15) 100%),
+    url('https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=1800')
+    center/cover;
+}
+
+.hero-content {
+    max-width: 650px;
+}
+
+.eyebrow {
+    color: #e20b36;
+    letter-spacing: 6px;
+    font-size: 12px;
+    margin-bottom: 22px;
+}
+
+.hero h1 {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(45px, 7vw, 85px);
+    line-height: 1.12;
+    font-weight: 900;
+}
+
+.hero h1 span {
+    color: #d0002c;
+}
+
+.hero p {
+    color: #c2baba;
+    line-height: 1.9;
+    max-width: 460px;
+    margin: 25px 0 32px;
+}
+
+.red-button {
+    background: #b00025;
+    border: 1px solid #d00032;
+    color: white;
+    padding: 16px 32px;
+    cursor: pointer;
+    font-size: 12px;
+    letter-spacing: 2px;
+    font-weight: bold;
+    transition: .3s;
+}
+
+.red-button:hover {
+    background: white;
+    color: #a00024;
+    transform: translateY(-4px);
+    box-shadow: 0 8px 30px #9c002c55;
+}
+
+/* FLOWER STRIP */
+
+.flower-banner {
+    padding: 22px;
+    background: #15090c;
+    border-top: 1px solid #55101e;
+    border-bottom: 1px solid #55101e;
+    overflow: hidden;
+    text-align: center;
+    color: #d4a2a9;
+    font-family: 'Cinzel', serif;
+    letter-spacing: 5px;
+    font-size: 13px;
+}
+
+.flower-banner span {
+    color: #d00032;
+    margin: 0 16px;
+}
+
+/* INTRODUCTION */
+
+.intro {
+    text-align: center;
+    padding: 90px 20px 55px;
+}
+
+.intro h2 {
+    font-family: 'Cinzel', serif;
+    font-size: 37px;
+    margin-bottom: 15px;
+}
+
+.intro h2 span {
+    color: #c0002d;
+}
+
+.intro p {
+    color: #888;
+    font-size: 13px;
+    letter-spacing: 1px;
+}
+
+/* CATEGORIES */
+
+.categories {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 10px 20px 45px;
+}
+
+.category {
+    background: #191919;
+    color: #aaa;
+    border: 1px solid #333;
+    padding: 12px 23px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.category:hover,
+.category.active {
+    background: #a00024;
+    color: white;
+    border-color: #d00032;
+}
+
+/* PRODUCTS */
+
+.products {
+    padding: 10px 7% 100px;
+}
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
+}
+
+.product {
+    background: #111;
+    border: 1px solid #272020;
+    overflow: hidden;
+    transition: .4s;
+}
+
+.product:hover {
+    transform: translateY(-8px);
+    border-color: #a0002b;
+    box-shadow: 0 10px 35px #8e001d22;
+}
+
+.product-image {
+    height: 260px;
+    overflow: hidden;
+    position: relative;
+}
+
+.product-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: .6s;
+}
+
+.product:hover img {
+    transform: scale(1.1);
+}
+
+.tag {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    background: #a00025;
+    color: white;
+    padding: 7px 12px;
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+.product-info {
+    padding: 22px;
+}
+
+.product-info h3 {
+    font-family: 'Cinzel', serif;
+    font-size: 17px;
+    margin-bottom: 10px;
+}
+
+.description {
+    color: #888;
+    font-size: 12px;
+    line-height: 1.7;
+    min-height: 42px;
+}
+
+.product-bottom {
+    margin-top: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.price {
+    color: #ed244c;
+    font-size: 19px;
+    font-weight: bold;
+}
+
+.add-button {
+    border: none;
+    background: #a90027;
+    color: white;
+    padding: 11px 15px;
+    cursor: pointer;
+    font-size: 11px;
+    transition: .3s;
+}
+
+.add-button:hover {
+    background: white;
+    color: #a00024;
+}
+
+/* FEATURE SECTION */
+
+.feature {
+    background: linear-gradient(120deg, #16090d, #080808);
+    padding: 90px 9%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 50px;
+    align-items: center;
+    border-top: 1px solid #33131b;
+}
+
+.feature img {
+    width: 100%;
+    height: 390px;
+    object-fit: cover;
+}
+
+.feature h2 {
+    font-family: 'Cinzel', serif;
+    font-size: 39px;
+    margin-bottom: 20px;
+}
+
+.feature h2 span {
+    color: #d00032;
+}
+
+.feature p {
+    color: #aaa;
+    line-height: 2;
+    margin-bottom: 25px;
+}
+
+/* FOOTER */
+
+footer {
+    background: #050505;
+    border-top: 1px solid #33131b;
+    padding: 55px 8%;
+    text-align: center;
+}
+
+footer h2 {
+    font-family: 'Cinzel', serif;
+    color: #d00032;
+    letter-spacing: 5px;
+}
+
+footer p {
+    color: #777;
+    margin-top: 15px;
+    font-size: 12px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 1000px) {
+    .product-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width: 650px) {
+    nav {
+        padding: 0 5%;
+    }
+
+    .nav-links {
+        display: none;
+    }
+
+    .hero {
+        min-height: 500px;
+        padding: 50px 7%;
+    }
+
+    .product-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .feature {
+        grid-template-columns: 1fr;
+    }
+
+    .feature img {
+        height: 280px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+
+<nav>
+    <div class="logo">RED<span>PETAL</span></div>
+
+    <div class="nav-links">
+        <a href="#home">HOME</a>
+        <a href="#collection">COLLECTION</a>
+        <a href="#story">OUR STORY</a>
+    </div>
+
+    <button class="cart">
+        CART (<span id="cart-count">0</span>)
+    </button>
+</nav>
+
+<!-- HERO BANNER -->
+
+<section class="hero" id="home">
+    <div class="hero-content">
+        <div class="eyebrow">THE DARK FLORAL COLLECTION</div>
+
+        <h1>
+            BEAUTY<br>
+            IN <span>RED.</span>
+        </h1>
+
+        <p>
+            Discover extraordinary flowers, mysterious roses,
+            elegant bouquets and rare botanical arrangements.
+            Every flower tells a different story.
+        </p>
+
+        <button class="red-button"
+        onclick="document.getElementById('collection').scrollIntoView()">
+            EXPLORE FLOWERS →
+        </button>
+    </div>
+</section>
+
+<!-- FLOWER BANNER -->
+
+<div class="flower-banner">
+    <span>✿</span> ROSES
+    <span>✿</span> TULIPS
+    <span>✿</span> ORCHIDS
+    <span>✿</span> LILIES
+    <span>✿</span> PEONIES
+    <span>✿</span> DAHLIAS
+    <span>✿</span>
+</div>
+
+<!-- INTRO -->
+
+<section class="intro" id="collection">
+    <div class="eyebrow">OUR BOTANICAL COLLECTION</div>
+
+    <h2>THE FLOWER <span>GALLERY</span></h2>
+
+    <p>UNIQUE FLOWERS. DARK ELEGANCE. TIMELESS BEAUTY.</p>
+</section>
+
+<!-- CATEGORIES -->
+
+<div class="categories">
+    <button class="category active" onclick="filterFlowers('all',this)">ALL FLOWERS</button>
+    <button class="category" onclick="filterFlowers('roses',this)">ROSES</button>
+    <button class="category" onclick="filterFlowers('tulips',this)">TULIPS</button>
+    <button class="category" onclick="filterFlowers('orchids',this)">ORCHIDS</button>
+    <button class="category" onclick="filterFlowers('bouquets',this)">BOUQUETS</button>
+</div>
+
+<!-- PRODUCTS -->
+
+<section class="products">
+    <div class="product-grid" id="product-grid">
+
+        <article class="product" data-category="roses">
+            <div class="product-image">
+                <img src="https://images.unsplash.com/photo-1548094967-e25a127d1b5d?w=600" alt="Red roses">
+                <div class="tag">BESTSELLER</div>
+            </div>
+            <div class="product-info">
+                <h3>Crimson Roses</h3>
+                <p class="description">Deep red roses with a dramatic and timeless appearance.</p>
+                <div class="product-bottom">
+                    <div class="price">$49.99</div>
+                    <button class="add-button" onclick="addToCart('Crimson Roses',49.99)">ADD +</button>
+                </div>
+            </div>
+        </article>
+
+        <article class="product" data-category="roses">
+            <div class="product-image">
+                <img src="https://images.unsplash.com/photo-1518895949257-7621c3c786d7?w=600" alt="Pink roses">
+                <div class="tag">POPULAR</div>
+            </div>
+            <div class="product-info">
+                <h3>Velvet Roses</h3>
+                <p class="description">Soft pink roses arranged with beautiful natural foliage.</p>
+                <div class="product-bottom">
+                    <div class="price">$59.99</div>
+                    <button class="add-button" onclick="addToCart('Velvet Roses',59.99)">ADD +</button>
+                </div>
+            </div>
+        </article>
+
+        <article class="product" data-category="tulips">
+            <div class="product-image">
+                <img src="https://images.unsplash.com/photo-1520763185298-1b434c919102?w=600" alt="Tulips">
+            </div>
+            <div class="product-info">
+                <h3>Scarlet Tulips</h3>
+                <p class="description">Elegant tulips with brilliant colors and delicate petals.</p>
+                <div class="product-bottom">
+                    <div class="price">$39.99</div>
+                    <button class="add-button" onclick="addToCart('Scarlet Tulips',39.99)">ADD +</button>
+                </div>
+            </div>
+        </article>
+
+        <article class="product" data-category="orchids">
+            <div class="product-image">
+                <img src="https://images.unsplash.com/photo-1566907225472-514f4c6f5c3b?w=600" alt="Orchid">
+                <div class="tag">RARE</div>
+            </div>
+            <div class="product-info">
+                <h3>Midnight Orchid</h3>
+                <p class="description">Exotic orchid arrangement with an elegant silhouette.</p>
+                <div class="product-bottom">
+                    <div class="price">$79.99</div>
+                    <button class="add-button" onclick="addToCart('Midnight Orchid',79.99)">ADD +</button>
+                </div>
+            </div>
+        </article>
+
+        <article class="product" data-category="bouquets">
+            <div class="product-image">
+                <img src="https://images.unsplash.com/photo-1487530811176-3780de880c2d?w=600" alt="Flower bouquet">
+            </div>
+            <div class="product-info">
+                <h3>Dark Romance</h3>
+                <p class="description">A luxurious bouquet inspired by romantic gothic gardens.</p>
+                <div class="product-bottom">
+                    <div class="price">$89.99</div>
+                    <button class="add-button" onclick="addToCart('Dark Romance',89.99)">ADD +</button>
+                </div>
+            </div>
+        </article>
+
+        <article class="product" data-category="roses">
+            <div class="product-image">
+                <img src="https://images.unsplash.com/photo-1494972308805-463bc619d34e?w=600" alt="Pink flower">
+            </div>
+            <div class="product-info">
+                <h3>Black Garden</h3>
+                <p class="description">A mysterious floral arrangement with dramatic dark tones.</p>
+                <div class="product-bottom">
+                    <div class="price">$69.99</div>
+                    <button class="add-button" onclick="addToCart('Black Garden',69.99)">ADD +</button>
+                </div>
+            </div>
+        </article>
+
+        <article class="product" data-category="tulips">
+            <div class="product-image">
+                <img src="https://images.unsplash.com/photo-1525310072745-f49212b5ac6d?w=600" alt="Flower arrangement">
+            </div>
+            <div class="product-info">
+                <h3>Ruby Blossom</h3>
+                <p class="description">A vibrant floral arrangement for unforgettable moments.</p>
+                <div class="product-bottom">
+                    <div class="price">$54.99</div>
+                    <button class="add-button" onclick="addToCart('Ruby Blossom',54.99)">ADD +</button>
+                </div>
+            </div>
+        </article>
+
+        <article class="product" data-category="bouquets">
+            <div class="product-image">
+                <img src="https://images.unsplash.com/photo-1526045478516-99145907023c?w=600" alt="Luxury bouquet">
+                <div class="tag">EXCLUSIVE</div>
+            </div>
+            <div class="product-info">
+                <h3>Blood Moon Bouquet</h3>
+                <p class="description">A dramatic bouquet inspired by the beauty of crimson flowers.</p>
+                <div class="product-bottom">
+                    <div class="price">$99.99</div>
+                    <button class="add-button" onclick="addToCart('Blood Moon Bouquet',99.99)">ADD +</button>
+                </div>
+            </div>
+        </article>
+
+    </div>
+</section>
+
+<!-- FEATURE -->
+
+<section class="feature" id="story">
+    <img src="https://images.unsplash.com/photo-1494972308805-463bc619d34e?w=900" alt="Dark floral garden">
+
+    <div>
+        <div class="eyebrow">BEYOND ORDINARY FLOWERS</div>
+        <h2>THE ART OF <span>FLOWERS.</span></h2>
+        <p>
+            At Red Petal, we believe flowers are more than
+            decorations. They represent emotion, mystery,
+            beauty and unforgettable memories.
+            Discover arrangements designed to stand apart.
+        </p>
+        <button class="red-button"
+        onclick="document.getElementById('collection').scrollIntoView()">
+            SHOP COLLECTION →
+        </button>
+    </div>
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+    <h2>RED PETAL</h2>
+    <p>THE DARK SIDE OF FLORAL BEAUTY.</p>
+    <p>© 2026 RED PETAL FLORAL BOUTIQUE</p>
+</footer>
+
+<script>
+
+// SHOPPING CART
+
+let cartCount = 0;
+let cartItems = [];
+
+function addToCart(name, price) {
+
+    cartCount++;
+
+    cartItems.push({
+        name: name,
+        price: price
+    });
+
+    document.getElementById('cart-count').textContent = cartCount;
+
+    alert(name + " added to your cart!\nPrice: $" + price.toFixed(2));
+}
+
+// FLOWER CATEGORY FILTER
+
+function filterFlowers(category, button) {
+
+    const products = document.querySelectorAll('.product');
+    const buttons = document.querySelectorAll('.category');
+
+    buttons.forEach(btn => btn.classList.remove('active'));
+
+    button.classList.add('active');
+
+    products.forEach(product => {
+
+        const productCategory = product.dataset.category;
+
+        if (category === 'all' || productCategory === category) {
+            product.style.display = 'block';
+        } else {
+            product.style.display = 'none';
+        }
+
+    });
+
+}
+
+</script>
+
+</body>
+</html>
