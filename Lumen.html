@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LUMEN | The Science of Possibility</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --yellow: #faff00;
+    --gold: #ffdc32;
+    --black: #050505;
+    --gray: #171717;
+}
+
+body {
+    background: var(--black);
+    color: white;
+    font-family: Arial, sans-serif;
+    overflow-x: hidden;
+}
+
+/* NAVIGATION */
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 25px 8%;
+    border-bottom: 1px solid #faff0030;
+    background: #080808;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: 900;
+    color: var(--yellow);
+    letter-spacing: 5px;
+    text-shadow: 0 0 15px var(--yellow);
+}
+
+nav a {
+    color: #aaa;
+    text-decoration: none;
+    margin-left: 25px;
+    font-size: 13px;
+    transition: .3s;
+}
+
+nav a:hover {
+    color: var(--yellow);
+    text-shadow: 0 0 10px var(--yellow);
+}
+
+/* HERO */
+
+.hero {
+    min-height: 650px;
+    padding: 120px 8%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    background:
+        radial-gradient(circle at 75% 45%, #faff001c, transparent 35%),
+        linear-gradient(120deg, #050505, #101000);
+}
+
+.hero::after {
+    content: "";
+    position: absolute;
+    width: 350px;
+    height: 350px;
+    border: 1px solid #faff0040;
+    border-radius: 50%;
+    right: 10%;
+    top: 20%;
+    box-shadow:
+        0 0 40px #faff0030,
+        inset 0 0 40px #faff0020;
+    animation: pulse 4s infinite alternate;
+}
+
+@keyframes pulse {
+    from {
+        transform: scale(.9);
+        box-shadow: 0 0 20px #faff0020;
+    }
+    to {
+        transform: scale(1.1);
+        box-shadow: 0 0 90px #faff0060;
+    }
+}
+
+.hero h1 {
+    font-size: clamp(55px, 9vw, 110px);
+    max-width: 750px;
+    line-height: .95;
+    color: white;
+    position: relative;
+    z-index: 2;
+}
+
+.hero h1 span {
+    color: var(--yellow);
+    text-shadow: 0 0 15px var(--yellow),
+                 0 0 40px #faff0080;
+}
+
+.hero p {
+    color: #aaa;
+    margin-top: 30px;
+    max-width: 480px;
+    line-height: 1.8;
+    z-index: 2;
+}
+
+.glow-button {
+    margin-top: 35px;
+    width: fit-content;
+    padding: 16px 35px;
+    background: var(--yellow);
+    color: black;
+    font-weight: bold;
+    border: 1px solid var(--yellow);
+    cursor: pointer;
+    box-shadow: 0 0 15px #faff0080;
+    transition: .3s;
+    z-index: 2;
+}
+
+.glow-button:hover {
+    background: black;
+    color: var(--yellow);
+    box-shadow: 0 0 35px var(--yellow);
+    transform: translateY(-4px);
+}
+
+/* GENERAL SECTIONS */
+
+section {
+    padding: 90px 8%;
+}
+
+.section-title {
+    font-size: 38px;
+    color: var(--yellow);
+    text-shadow: 0 0 15px #faff0060;
+    margin-bottom: 15px;
+}
+
+.section-subtitle {
+    color: #888;
+    margin-bottom: 45px;
+}
+
+/* DISCOVERY CARDS */
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 25px;
+}
+
+.card {
+    padding: 35px 25px;
+    background: linear-gradient(145deg, #171717, #080808);
+    border: 1px solid #faff0035;
+    min-height: 220px;
+    transition: .4s;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+    border-color: var(--yellow);
+    box-shadow: 0 0 25px #faff0040;
+}
+
+.card .number {
+    color: var(--yellow);
+    font-size: 35px;
+    text-shadow: 0 0 15px var(--yellow);
+    margin-bottom: 20px;
+}
+
+.card h3 {
+    margin-bottom: 15px;
+    color: white;
+}
+
+.card p {
+    color: #999;
+    line-height: 1.7;
+    font-size: 14px;
+}
+
+/* PHILOSOPHY */
+
+.philosophy {
+    background:
+        radial-gradient(ellipse at center, #34300030, transparent 70%),
+        #0b0b08;
+    text-align: center;
+    border-top: 1px solid #faff0025;
+    border-bottom: 1px solid #faff0025;
+}
+
+.quote {
+    max-width: 850px;
+    margin: 45px auto;
+    padding: 35px;
+    border-left: 3px solid var(--yellow);
+    background: #ffffff05;
+    text-align: left;
+    box-shadow: -10px 0 30px #faff0010;
+}
+
+.quote p {
+    font-size: clamp(20px, 3vw, 30px);
+    line-height: 1.5;
+    color: #eee;
+}
+
+.quote h4 {
+    color: var(--yellow);
+    margin-top: 25px;
+    letter-spacing: 2px;
+}
+
+/* GLOWING DISPLAY */
+
+.display {
+    min-height: 350px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    background: #050505;
+    text-align: center;
+}
+
+.display h2 {
+    font-size: clamp(35px, 7vw, 75px);
+    color: var(--yellow);
+    text-shadow:
+        0 0 10px var(--yellow),
+        0 0 30px var(--yellow),
+        0 0 70px #faff0080;
+    animation: flicker 3s infinite;
+}
+
+@keyframes flicker {
+    0%, 18%, 22%, 60%, 100% { opacity: 1; }
+    20%, 62% { opacity: .65; }
+}
+
+.display p {
+    color: #888;
+    margin-top: 20px;
+}
+
+/* RANDOM QUOTE */
+
+.quote-box {
+    background: #121212;
+    border: 1px solid #faff0040;
+    padding: 35px;
+    max-width: 700px;
+    margin: auto;
+    text-align: center;
+    box-shadow: 0 0 30px #faff0015;
+}
+
+#randomQuote {
+    color: var(--yellow);
+    font-size: 23px;
+    line-height: 1.5;
+    margin-bottom: 20px;
+}
+
+/* FOOTER */
+
+footer {
+    padding: 40px;
+    text-align: center;
+    color: #666;
+    border-top: 1px solid #faff0025;
+}
+
+footer span {
+    color: var(--yellow);
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 650px) {
+    nav {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    nav a {
+        margin: 0 8px;
+    }
+
+    .hero {
+        padding: 90px 7%;
+    }
+
+    .hero::after {
+        right: -130px;
+        opacity: .4;
+    }
+
+    section {
+        padding: 65px 7%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+<nav>
+    <div class="logo">LUMEN.</div>
+
+    <div>
+        <a href="#discover">Discover</a>
+        <a href="#philosophy">Philosophy</a>
+        <a href="#quotes">Quotes</a>
+    </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+
+    <h1>
+        THE POWER OF
+        <span>KNOWLEDGE.</span>
+    </h1>
+
+    <p>
+        Explore the universe of human intelligence.
+        Challenge your thinking, question reality,
+        and discover the limitless possibilities
+        of the human mind.
+    </p>
+
+    <button class="glow-button"
+        onclick="document.getElementById('discover').scrollIntoView({behavior:'smooth'})">
+        EXPLORE THE UNKNOWN →
+    </button>
+
+</header>
+
+<!-- DISCOVERY -->
+<section id="discover">
+
+    <h2 class="section-title">EXPLORE THE UNKNOWN</h2>
+
+    <p class="section-subtitle">
+        Four dimensions of human discovery.
+    </p>
+
+    <div class="cards">
+
+        <div class="card">
+            <div class="number">01</div>
+            <h3>Curiosity</h3>
+            <p>
+                Every great discovery begins with
+                a question. Never stop exploring
+                the world around you.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="number">02</div>
+            <h3>Intelligence</h3>
+            <p>
+                Develop your ability to analyze,
+                understand, experiment, and
+                solve complex problems.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="number">03</div>
+            <h3>Discipline</h3>
+            <p>
+                Knowledge grows through
+                consistency. Small improvements
+                eventually create extraordinary results.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="number">04</div>
+            <h3>Imagination</h3>
+            <p>
+                Imagine what does not yet exist.
+                The future belongs to those who
+                dare to create it.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+<!-- PHILOSOPHY -->
+<section class="philosophy" id="philosophy">
+
+    <h2 class="section-title">ANCIENT WISDOM</h2>
+
+    <p class="section-subtitle">
+        Ideas that continue to inspire humanity.
+    </p>
+
+    <div class="quote">
+        <p>
+            "The more I read, the more I acquire,
+            the more certain I am that I know nothing."
+        </p>
+        <h4>— VOLTAIRE</h4>
+    </div>
+
+    <div class="quote">
+        <p>
+            "The only true wisdom is in knowing you know nothing."
+        </p>
+        <h4>— SOCRATES</h4>
+    </div>
+
+    <div class="quote">
+        <p>
+            "Judge a man by his questions rather
+            than by his answers."
+        </p>
+        <h4>— VOLTAIRE</h4>
+    </div>
+
+    <div class="quote">
+        <p>
+            "An unexamined life is not worth living."
+        </p>
+        <h4>— SOCRATES</h4>
+    </div>
+
+    <p style="color:#777;font-size:12px;margin-top:20px">
+        Note: These are commonly attributed translations or paraphrases;
+        exact historical wording and attribution can vary.
+    </p>
+
+</section>
+
+<!-- GLOW DISPLAY -->
+<div class="display">
+    <h2>THINK BEYOND.</h2>
+    <p>Illuminate your mind. Transform your reality.</p>
+</div>
+
+<!-- RANDOM INSPIRATION -->
+<section id="quotes">
+
+    <h2 class="section-title" style="text-align:center">
+        DAILY INSPIRATION
+    </h2>
+
+    <p class="section-subtitle" style="text-align:center">
+        Generate a new thought to inspire your journey.
+    </p>
+
+    <div class="quote-box">
+
+        <p id="randomQuote">
+            "The secret of getting ahead is getting started."
+        </p>
+
+        <button class="glow-button" onclick="generateQuote()">
+            GENERATE INSPIRATION ✦
+        </button>
+
+    </div>
+
+</section>
+
+<footer>
+    <p>LUMEN. <span>THE POWER OF KNOWLEDGE.</span></p>
+    <p style="margin-top:12px">Explore. Question. Discover. Create.</p>
+</footer>
+
+<script>
+
+// RANDOM INSPIRATIONAL QUOTES
+const quotes = [
+    "Great things are done by a series of small things brought together.",
+    "Your curiosity is the beginning of your greatest discovery.",
+    "The future is created by those who refuse to stop learning.",
+    "Do not fear failure. Fear remaining exactly where you started.",
+    "A powerful mind is one that continues to question itself.",
+    "Every expert was once a beginner who refused to quit.",
+    "Knowledge illuminates the path that ignorance cannot see.",
+    "Think independently. Explore endlessly. Create fearlessly.",
+    "Your greatest competition is the person you were yesterday.",
+    "The limits of your world are often the limits of your imagination."
+];
+
+// GENERATE RANDOM QUOTE
+function generateQuote() {
+
+    const quoteElement = document.getElementById("randomQuote");
+
+    const randomIndex = Math.floor(Math.random() * quotes.length);
+
+    quoteElement.style.opacity = 0;
+
+    setTimeout(() => {
+
+        quoteElement.textContent = '"' + quotes[randomIndex] + '"';
+
+        quoteElement.style.opacity = 1;
+
+    }, 250);
+}
+
+// SMOOTH QUOTE TRANSITION
+document.getElementById("randomQuote").style.transition = "opacity .25s";
+
+</script>
+
+</body>
+</html>
