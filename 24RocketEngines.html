@@ -1,0 +1,2329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+
+<title>Mars 24 Engine Pattern Simulator</title>
+
+<style>
+
+*{
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    margin:0;
+    background:#020307;
+    color:#e9fbff;
+    font-family:Courier New,monospace;
+    overflow-x:hidden;
+}
+
+/* ================= HEADER ================= */
+
+header{
+    padding:24px;
+    position:sticky;
+    top:0;
+    z-index:100;
+
+    background:
+        linear-gradient(
+            90deg,
+            #020609,
+            #12313b,
+            #020609
+        );
+
+    border-bottom:2px solid #50eaff;
+}
+
+header h1{
+    margin:0;
+    color:#70efff;
+    font-size:clamp(23px,4vw,40px);
+}
+
+header p{
+    color:#8faab1;
+}
+
+
+/* ================= SPACE ================= */
+
+#space{
+    width:100%;
+    height:760px;
+    display:block;
+    background:#010204;
+}
+
+
+/* ================= DASHBOARD ================= */
+
+.dashboard{
+    padding:55px 20px 120px;
+
+    background:
+        radial-gradient(
+            circle at 50% 0%,
+            #10303a,
+            #02070a 55%,
+            #010204
+        );
+}
+
+.title{
+    max-width:1600px;
+    margin:0 auto 40px;
+
+    color:#70edff;
+    font-size:clamp(25px,4vw,38px);
+}
+
+
+/* ================= ENGINE GRID ================= */
+
+.engineGrid{
+
+    max-width:1600px;
+
+    margin:auto;
+
+    display:grid;
+
+    grid-template-columns:
+        repeat(2,1fr);
+
+    gap:32px;
+}
+
+
+/* ================= ENGINE CARD ================= */
+
+.engine{
+
+    /*
+       REQUESTED:
+       50PX PADDING
+    */
+
+    padding:50px;
+
+    min-height:580px;
+
+    position:relative;
+
+    overflow:hidden;
+
+    border-radius:26px;
+
+    border:
+        1px solid #315965;
+
+    background:
+        linear-gradient(
+            145deg,
+            #102832,
+            #020608
+        );
+
+    box-shadow:
+        0 20px 55px
+        rgba(0,0,0,.65);
+
+    transition:
+        .25s;
+}
+
+.engine:hover{
+
+    transform:
+        translateY(-5px);
+
+    border-color:
+        var(--color);
+
+    box-shadow:
+        0 0 35px
+        color-mix(
+            in srgb,
+            var(--color),
+            transparent 75%
+        );
+}
+
+.engine::before{
+
+    content:"";
+
+    position:absolute;
+
+    left:0;
+    top:0;
+
+    width:100%;
+    height:4px;
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            var(--color),
+            transparent
+        );
+}
+
+.engine h2{
+
+    margin:
+        0 0 15px;
+
+    color:
+        var(--color);
+
+    font-size:
+        clamp(20px,3vw,30px);
+}
+
+.engine p{
+
+    min-height:65px;
+
+    color:#91a9b0;
+
+    line-height:1.6;
+}
+
+
+/* ================= VISUAL AREA ================= */
+
+.visual{
+
+    height:230px;
+
+    position:relative;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    margin:
+        25px 0;
+}
+
+
+/* ================= NOZZLE ================= */
+
+.nozzle{
+
+    position:relative;
+
+    width:120px;
+    height:75px;
+
+    z-index:10;
+
+    border-radius:
+        15px 15px 25px 25px;
+
+    border:
+        2px solid #9ba5a8;
+
+    background:
+        linear-gradient(
+            90deg,
+            #252a2d,
+            #e4e8e9,
+            #606b70,
+            #f0f2f2,
+            #292f32
+        );
+}
+
+
+/* =====================================================
+FIRE BASE
+===================================================== */
+
+.fire{
+
+    position:absolute;
+
+    top:110px;
+
+    width:80px;
+    height:115px;
+
+    opacity:.1;
+
+    z-index:3;
+
+    filter:
+        drop-shadow(
+            0 0 18px var(--color)
+        );
+
+    background:
+        linear-gradient(
+            to bottom,
+            white,
+            var(--color) 25%,
+            transparent
+        );
+}
+
+
+/* =====================================================
+01 RED FLAME
+===================================================== */
+
+.pattern-flame .fire{
+
+    clip-path:
+        polygon(
+            50% 0,
+            75% 22%,
+            65% 43%,
+            100% 62%,
+            55% 100%,
+            45% 65%,
+            10% 100%,
+            30% 50%,
+            5% 35%,
+            40% 25%
+        );
+}
+
+
+/* =====================================================
+02 DNA PATTERN
+===================================================== */
+
+.pattern-dna .helix{
+
+    position:absolute;
+
+    width:150px;
+    height:210px;
+
+    top:5px;
+
+    border-left:
+        4px solid var(--color);
+
+    border-right:
+        4px solid var(--color);
+
+    border-radius:50%;
+
+    animation:
+        dna 1.5s linear infinite;
+}
+
+.pattern-dna .helix::before,
+.pattern-dna .helix::after{
+
+    content:"";
+
+    position:absolute;
+
+    width:100%;
+    height:100%;
+
+    border-radius:50%;
+
+    border-top:
+        3px solid var(--color);
+
+    border-bottom:
+        3px solid var(--color);
+}
+
+.pattern-dna .helix::after{
+
+    transform:
+        rotateY(180deg);
+}
+
+@keyframes dna{
+
+    0%{
+        transform:
+            rotateY(0deg)
+            rotateZ(0deg);
+    }
+
+    100%{
+        transform:
+            rotateY(360deg)
+            rotateZ(360deg);
+    }
+}
+
+
+/* =====================================================
+03 CIRCULAR PULSE
+===================================================== */
+
+.pattern-pulse .ring{
+
+    position:absolute;
+
+    width:70px;
+    height:70px;
+
+    border:
+        4px solid var(--color);
+
+    border-radius:50%;
+
+    animation:
+        pulse 1.4s infinite;
+}
+
+.pattern-pulse .ring:nth-child(2){
+    animation-delay:.45s;
+}
+
+.pattern-pulse .ring:nth-child(3){
+    animation-delay:.9s;
+}
+
+@keyframes pulse{
+
+    0%{
+        transform:scale(.4);
+        opacity:1;
+    }
+
+    100%{
+        transform:scale(3);
+        opacity:0;
+    }
+}
+
+
+/* =====================================================
+04 LIGHT SPEED
+===================================================== */
+
+.pattern-speed .streak{
+
+    position:absolute;
+
+    width:220px;
+    height:3px;
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            white,
+            var(--color),
+            transparent
+        );
+
+    box-shadow:
+        0 0 15px var(--color);
+
+    animation:
+        speed .45s linear infinite;
+}
+
+.pattern-speed .streak:nth-child(2){
+    animation-delay:.1s;
+    transform:translateY(30px);
+}
+
+.pattern-speed .streak:nth-child(3){
+    animation-delay:.2s;
+    transform:translateY(-30px);
+}
+
+@keyframes speed{
+
+    from{
+        transform:
+            translateX(-260px)
+            scaleX(.4);
+    }
+
+    to{
+        transform:
+            translateX(260px)
+            scaleX(1.5);
+    }
+}
+
+
+/* =====================================================
+05 SOLAR
+===================================================== */
+
+.pattern-solar .fire{
+
+    width:100px;
+
+    clip-path:
+        polygon(
+            50% 0,
+            65% 25%,
+            100% 40%,
+            70% 55%,
+            90% 100%,
+            50% 70%,
+            10% 100%,
+            30% 55%,
+            0 40%,
+            35% 25%
+        );
+
+    animation:
+        solar .15s infinite alternate;
+}
+
+@keyframes solar{
+
+    from{
+        transform:scale(.85);
+    }
+
+    to{
+        transform:scale(1.2);
+    }
+}
+
+
+/* =====================================================
+06 TITAN FIRE
+===================================================== */
+
+.pattern-titan .fire{
+
+    width:140px;
+    height:180px;
+
+    clip-path:
+        polygon(
+            50% 0,
+            75% 20%,
+            100% 55%,
+            75% 100%,
+            50% 75%,
+            25% 100%,
+            0 55%,
+            25% 20%
+        );
+
+    animation:
+        titan .1s infinite alternate;
+}
+
+@keyframes titan{
+
+    to{
+        transform:
+            scaleY(1.4)
+            scaleX(1.2);
+    }
+}
+
+
+/* =====================================================
+07 GRAVITY VORTEX
+===================================================== */
+
+.pattern-vortex .vortex{
+
+    width:150px;
+    height:150px;
+
+    border:
+        8px dotted var(--color);
+
+    border-radius:50%;
+
+    animation:
+        vortex 1s linear infinite;
+}
+
+@keyframes vortex{
+
+    to{
+        transform:
+            rotate(360deg)
+            scale(.5);
+    }
+}
+
+
+/* =====================================================
+08 PARTICLE CIRCLE
+===================================================== */
+
+.pattern-particles .particles{
+
+    width:170px;
+    height:170px;
+
+    border:
+        2px solid
+        var(--color);
+
+    border-radius:50%;
+
+    position:relative;
+
+    animation:
+        orbit 3s linear infinite;
+}
+
+.pattern-particles .particles::before{
+
+    content:"• • • • • • • •";
+
+    position:absolute;
+
+    inset:-25px;
+
+    color:var(--color);
+
+    font-size:26px;
+
+    letter-spacing:15px;
+
+    animation:
+        orbit 1s linear infinite;
+}
+
+@keyframes orbit{
+
+    to{
+        transform:
+            rotate(360deg);
+    }
+}
+
+
+/* =====================================================
+09 CRYO WAVE
+===================================================== */
+
+.pattern-wave .wave{
+
+    width:200px;
+    height:70px;
+
+    border-top:
+        5px solid var(--color);
+
+    border-radius:50%;
+
+    animation:
+        wave 1s infinite alternate;
+}
+
+@keyframes wave{
+
+    to{
+        transform:
+            scaleX(.45)
+            translateY(30px);
+    }
+}
+
+
+/* =====================================================
+10 FUSION
+===================================================== */
+
+.pattern-fusion .core{
+
+    width:75px;
+    height:75px;
+
+    border-radius:50%;
+
+    background:
+        radial-gradient(
+            circle,
+            white,
+            var(--color),
+            transparent
+        );
+
+    box-shadow:
+        0 0 40px var(--color);
+
+    animation:
+        fusion .3s infinite alternate;
+}
+
+@keyframes fusion{
+
+    to{
+        transform:scale(1.5);
+    }
+}
+
+
+/* =====================================================
+11 ION
+===================================================== */
+
+.pattern-ion .fire{
+
+    border-radius:
+        50% 50% 10% 10%;
+
+    transform:
+        skewX(-15deg);
+
+    animation:
+        ion .2s infinite alternate;
+}
+
+@keyframes ion{
+
+    to{
+        transform:
+            skewX(15deg)
+            scaleY(1.3);
+    }
+}
+
+
+/* =====================================================
+12 STELLAR RAYS
+===================================================== */
+
+.pattern-rays .rays{
+
+    width:150px;
+    height:150px;
+
+    border-radius:50%;
+
+    background:
+        repeating-conic-gradient(
+            var(--color) 0deg 8deg,
+            transparent 8deg 20deg
+        );
+
+    animation:
+        rays 2s linear infinite;
+}
+
+@keyframes rays{
+
+    to{
+        transform:rotate(360deg);
+    }
+}
+
+
+/* =====================================================
+13 ALPHA
+===================================================== */
+
+.pattern-alpha .alphaRing{
+
+    width:100px;
+    height:100px;
+
+    border:
+        8px double var(--color);
+
+    border-radius:50%;
+
+    animation:
+        alpha 1s infinite alternate;
+}
+
+@keyframes alpha{
+
+    to{
+        transform:
+            scale(1.5)
+            rotate(180deg);
+    }
+}
+
+
+/* =====================================================
+14 BETA
+===================================================== */
+
+.pattern-beta .beta{
+
+    width:180px;
+    height:20px;
+
+    background:
+        repeating-linear-gradient(
+            90deg,
+            var(--color) 0 10px,
+            transparent 10px 20px
+        );
+
+    animation:
+        beta .5s linear infinite;
+}
+
+@keyframes beta{
+
+    to{
+        transform:
+            translateX(100px);
+    }
+}
+
+
+/* =====================================================
+15 OMEGA
+===================================================== */
+
+.pattern-omega .omega{
+
+    width:140px;
+    height:140px;
+
+    border:
+        15px solid var(--color);
+
+    border-top-color:transparent;
+
+    border-radius:50%;
+
+    animation:
+        omega .6s linear infinite;
+}
+
+@keyframes omega{
+
+    to{
+        transform:rotate(360deg);
+    }
+}
+
+
+/* =====================================================
+16 QUAZAR BEAM
+===================================================== */
+
+.pattern-quazar .beam{
+
+    width:280px;
+    height:12px;
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            var(--color),
+            white,
+            var(--color),
+            transparent
+        );
+
+    box-shadow:
+        0 0 30px var(--color);
+
+    animation:
+        beam .4s infinite alternate;
+}
+
+@keyframes beam{
+
+    to{
+        transform:
+            scaleX(1.5)
+            scaleY(2);
+    }
+}
+
+
+/* =====================================================
+17 NOVA
+===================================================== */
+
+.pattern-nova .nova{
+
+    width:120px;
+    height:120px;
+
+    border-radius:50%;
+
+    background:
+        radial-gradient(
+            circle,
+            white,
+            var(--color),
+            transparent
+        );
+
+    animation:
+        nova .2s infinite alternate;
+}
+
+@keyframes nova{
+
+    to{
+        transform:scale(1.6);
+    }
+}
+
+
+/* =====================================================
+18 AURORA
+===================================================== */
+
+.pattern-aurora .aurora{
+
+    width:180px;
+    height:100px;
+
+    border-radius:50%;
+
+    border:
+        5px solid var(--color);
+
+    filter:
+        blur(2px);
+
+    animation:
+        aurora 1.2s infinite alternate;
+}
+
+@keyframes aurora{
+
+    to{
+        transform:
+            translateY(-25px)
+            scaleX(.7);
+    }
+}
+
+
+/* =====================================================
+19 PHOTON
+===================================================== */
+
+.pattern-photon .photon{
+
+    width:260px;
+    height:5px;
+
+    background:white;
+
+    box-shadow:
+        0 0 25px white,
+        0 0 50px var(--color);
+
+    animation:
+        photon .3s infinite alternate;
+}
+
+@keyframes photon{
+
+    to{
+        transform:
+            scaleX(.25);
+    }
+}
+
+
+/* =====================================================
+20 SINGULARITY
+===================================================== */
+
+.pattern-singularity .singularity{
+
+    width:100px;
+    height:100px;
+
+    background:#000;
+
+    border:
+        5px solid var(--color);
+
+    border-radius:50%;
+
+    box-shadow:
+        0 0 40px var(--color);
+
+    animation:
+        singularity 1s infinite alternate;
+}
+
+@keyframes singularity{
+
+    to{
+        transform:
+            scale(.45);
+        box-shadow:
+            0 0 80px var(--color);
+    }
+}
+
+
+/* =====================================================
+21 MAGNETAR
+===================================================== */
+
+.pattern-magnetar .magnetar{
+
+    width:180px;
+    height:80px;
+
+    border:
+        5px solid var(--color);
+
+    border-radius:50%;
+
+    transform:rotate(35deg);
+
+    animation:
+        magnetar .7s linear infinite;
+}
+
+@keyframes magnetar{
+
+    to{
+        transform:
+            rotate(395deg);
+    }
+}
+
+
+/* =====================================================
+22 VOID
+===================================================== */
+
+.pattern-void .void{
+
+    width:120px;
+    height:120px;
+
+    border-radius:50%;
+
+    background:
+        radial-gradient(
+            circle,
+            #000 20%,
+            var(--color) 25%,
+            transparent 65%
+        );
+
+    animation:
+        void .9s infinite alternate;
+}
+
+@keyframes void{
+
+    to{
+        transform:scale(1.5);
+    }
+}
+
+
+/* =====================================================
+23 NEBULA
+===================================================== */
+
+.pattern-nebula .nebula{
+
+    width:190px;
+    height:120px;
+
+    border-radius:50%;
+
+    background:
+        radial-gradient(
+            circle,
+            #fff,
+            var(--color),
+            transparent
+        );
+
+    filter:blur(4px);
+
+    animation:
+        nebula 1s infinite alternate;
+}
+
+@keyframes nebula{
+
+    to{
+        transform:
+            scale(1.3)
+            rotate(10deg);
+    }
+}
+
+
+/* =====================================================
+24 COSMIC RAY
+===================================================== */
+
+.pattern-cosmic .cosmic{
+
+    width:160px;
+    height:160px;
+
+    border-radius:50%;
+
+    background:
+        repeating-radial-gradient(
+            circle,
+            var(--color) 0 3px,
+            transparent 4px 14px
+        );
+
+    animation:
+        cosmic 1s linear infinite;
+}
+
+@keyframes cosmic{
+
+    to{
+        transform:rotate(360deg);
+    }
+}
+
+
+/* ================= ACTIVE VISUALS ================= */
+
+.engine.active .fire{
+    opacity:1;
+}
+
+.engine.active .helix,
+.engine.active .ring,
+.engine.active .streak,
+.engine.active .vortex,
+.engine.active .particles,
+.engine.active .wave,
+.engine.active .core,
+.engine.active .rays,
+.engine.active .alphaRing,
+.engine.active .beta,
+.engine.active .omega,
+.engine.active .beam,
+.engine.active .nova,
+.engine.active .aurora,
+.engine.active .photon,
+.engine.active .singularity,
+.engine.active .magnetar,
+.engine.active .void,
+.engine.active .nebula,
+.engine.active .cosmic{
+    opacity:1;
+}
+
+
+/* ================= BUTTONS ================= */
+
+button{
+
+    width:100%;
+
+    min-height:54px;
+
+    margin:6px 0;
+
+    padding:15px;
+
+    border-radius:10px;
+
+    background:#061b22;
+
+    border:
+        1px solid var(--color);
+
+    color:var(--color);
+
+    font-family:inherit;
+
+    font-weight:bold;
+
+    cursor:pointer;
+
+    transition:.2s;
+}
+
+button:hover{
+
+    background:#123b46;
+
+    box-shadow:
+        0 0 20px var(--color);
+
+    transform:
+        translateY(-2px);
+}
+
+.stop{
+
+    color:#ff5555;
+
+    border-color:#ff5555;
+}
+
+
+/* ================= MASTER ================= */
+
+.master{
+
+    max-width:1600px;
+
+    margin:45px auto;
+
+    padding:30px;
+
+    border:
+        1px solid #46dbea;
+
+    border-radius:20px;
+
+    background:#02080b;
+}
+
+.master button{
+
+    --color:#67efff;
+
+    color:#67efff;
+
+    border-color:#67efff;
+}
+
+
+/* ================= TELEMETRY ================= */
+
+.telemetry{
+
+    max-width:1600px;
+
+    margin:40px auto;
+
+    display:grid;
+
+    grid-template-columns:
+        repeat(4,1fr);
+
+    gap:18px;
+}
+
+.metric{
+
+    padding:22px;
+
+    border:
+        1px solid #2b4f58;
+
+    background:#02080b;
+
+    border-radius:14px;
+}
+
+.metric small{
+    color:#75949c;
+}
+
+.value{
+
+    margin-top:8px;
+
+    color:#69eaff;
+
+    font-size:25px;
+}
+
+.status{
+
+    max-width:1600px;
+
+    margin:auto;
+
+    padding:22px;
+
+    border:
+        1px solid #31505a;
+
+    border-radius:14px;
+}
+
+.good{
+    color:#62ff99;
+}
+
+.warn{
+    color:#ffe45d;
+}
+
+.danger{
+    color:#ff5555;
+}
+
+
+/* ================= RESPONSIVE ================= */
+
+@media(max-width:1000px){
+
+    .engineGrid{
+        grid-template-columns:1fr;
+    }
+
+    .telemetry{
+        grid-template-columns:
+            repeat(2,1fr);
+    }
+}
+
+@media(max-width:600px){
+
+    #space{
+        height:600px;
+    }
+
+    .dashboard{
+        padding:
+            35px 12px 80px;
+    }
+
+    .engine{
+
+        /* STILL 50PX */
+
+        padding:50px;
+
+        min-height:600px;
+    }
+
+    .visual{
+        height:220px;
+    }
+
+    .telemetry{
+        grid-template-columns:1fr;
+    }
+
+    button{
+        min-height:56px;
+    }
+}
+
+</style>
+</head>
+
+
+<body>
+
+<header>
+
+<h1>
+🚀 MARS 24-ENGINE PROPULSION LAB
+</h1>
+
+<p>
+DNA • Circular Pulses • Particle Orbits • Light Speed • Plasma • Fire Patterns
+</p>
+
+</header>
+
+
+<canvas id="space"></canvas>
+
+
+<section class="dashboard">
+
+<div class="title">
+24 UNIQUE PROPULSION PATTERNS
+</div>
+
+<div id="engines" class="engineGrid"></div>
+
+
+<div class="master">
+
+<h2>
+🛰️ MASTER PROPULSION CONTROL
+</h2>
+
+<button onclick="startAll()">
+🚀 START ALL 24
+</button>
+
+<button onclick="boostAll()">
+⚡ MAXIMUM PROPULSION
+</button>
+
+<button onclick="stopAll()">
+🛑 STOP ALL
+</button>
+
+<button onclick="emergency()">
+🚨 EMERGENCY SHUTDOWN
+</button>
+
+</div>
+
+
+<div class="telemetry">
+
+<div class="metric">
+<small>ACTIVE ENGINES</small>
+<div id="active" class="value">0 / 24</div>
+</div>
+
+<div class="metric">
+<small>TOTAL THRUST</small>
+<div id="thrust" class="value">0 kN</div>
+</div>
+
+<div class="metric">
+<small>TEMPERATURE</small>
+<div id="temp" class="value">20 °C</div>
+</div>
+
+<div class="metric">
+<small>ENERGY</small>
+<div id="energy" class="value">0%</div>
+</div>
+
+<div class="metric">
+<small>FUEL FLOW</small>
+<div id="fuel" class="value">0 kg/s</div>
+</div>
+
+<div class="metric">
+<small>RPM</small>
+<div id="rpm" class="value">0</div>
+</div>
+
+<div class="metric">
+<small>WARP FIELD</small>
+<div id="warp" class="value">0%</div>
+</div>
+
+<div class="metric">
+<small>PLASMA OUTPUT</small>
+<div id="plasma" class="value">0%</div>
+</div>
+
+</div>
+
+
+<div class="status">
+
+SYSTEM STATUS:
+
+<span id="status" class="good">
+ALL 24 ENGINES STANDBY
+</span>
+
+</div>
+
+</section>
+
+
+<script>
+
+/* =====================================================
+ENGINE DATA
+===================================================== */
+
+const data=[
+
+["🔴","RED FLAME","#ff3028","pattern-flame","Red combustion fire"],
+
+["🟢","NUCLEAR","#39ff55","pattern-dna","Green nuclear DNA pattern"],
+
+["🔵","QUANTUM","#318cff","pattern-pulse","Blue circular quantum pulses"],
+
+["⚡","LIGHT SPEED","#5ef5ff","pattern-speed","Cyan light-speed streaks"],
+
+["☀️","SOLAR","#ffe01b","pattern-solar","Yellow solar fire"],
+
+["🔥","TITAN FIRE","#ff6800","pattern-titan","Large orange fire"],
+
+["🟣","GRAVITY WELL","#a34cff","pattern-vortex","Purple gravity vortex"],
+
+["🟠","PLASMA ARC","#ff8c19","pattern-particles","Orange particle orbit"],
+
+["❄️","CRYO PULSE","#6fffff","pattern-wave","Ice-blue wave"],
+
+["🌟","FUSION CORE","#fff06a","pattern-fusion","Gold fusion core"],
+
+["🌪️","ION STORM","#3686ff","pattern-ion","Electric blue flame"],
+
+["⭐","STELLAR","#ffc928","pattern-rays","Golden stellar rays"],
+
+["🩷","ALPHA","#ff4c9b","pattern-alpha","Pink circular energy"],
+
+["🔷","BETA","#20ddff","pattern-beta","Cyan beta waves"],
+
+["💜","OMEGA","#ff32d7","pattern-omega","Magenta rotating ring"],
+
+["🌌","QUAZAR","#9950ff","pattern-quazar","Violet quazar beam"],
+
+["🌟","NOVA","#ff7420","pattern-nova","Orange nova burst"],
+
+["🟢","AURORA","#41ffc0","pattern-aurora","Emerald aurora wave"],
+
+["💛","PHOTON","#fffde0","pattern-photon","White photon beam"],
+
+["⚫","SINGULARITY","#c269ff","pattern-singularity","Ultraviolet gravity core"],
+
+["🔶","MAGNETAR","#ff3b6e","pattern-magnetar","Crimson magnetic rings"],
+
+["🟪","VOID","#6b38ff","pattern-void","Deep violet void"],
+
+["🌈","NEBULA","#ff64e8","pattern-nebula","Pink nebula cloud"],
+
+["☄️","COSMIC RAY","#8aff38","pattern-cosmic","Lime cosmic particle field"]
+
+];
+
+
+const states=
+data.map(()=>({
+    running:false,
+    boost:false,
+    power:0
+}));
+
+
+/* =====================================================
+CREATE CARDS
+===================================================== */
+
+const grid=
+document.getElementById("engines");
+
+
+data.forEach((e,i)=>{
+
+    const card=
+        document.createElement("div");
+
+    card.className=
+        "engine "+e[3];
+
+    card.id=
+        "engine-"+i;
+
+    card.style.setProperty(
+        "--color",
+        e[2]
+    );
+
+
+    let pattern="";
+
+
+    if(e[3]==="pattern-dna"){
+
+        pattern=`
+            <div class="helix"></div>
+        `;
+
+    }else if(e[3]==="pattern-pulse"){
+
+        pattern=`
+            <div class="ring"></div>
+            <div class="ring"></div>
+            <div class="ring"></div>
+        `;
+
+    }else if(e[3]==="pattern-speed"){
+
+        pattern=`
+            <div class="streak"></div>
+            <div class="streak"></div>
+            <div class="streak"></div>
+        `;
+
+    }else if(e[3]==="pattern-vortex"){
+
+        pattern=`
+            <div class="vortex"></div>
+        `;
+
+    }else if(e[3]==="pattern-particles"){
+
+        pattern=`
+            <div class="particles"></div>
+        `;
+
+    }else if(e[3]==="pattern-wave"){
+
+        pattern=`
+            <div class="wave"></div>
+        `;
+
+    }else if(e[3]==="pattern-fusion"){
+
+        pattern=`
+            <div class="core"></div>
+        `;
+
+    }else if(e[3]==="pattern-rays"){
+
+        pattern=`
+            <div class="rays"></div>
+        `;
+
+    }else if(e[3]==="pattern-alpha"){
+
+        pattern=`
+            <div class="alphaRing"></div>
+        `;
+
+    }else if(e[3]==="pattern-beta"){
+
+        pattern=`
+            <div class="beta"></div>
+        `;
+
+    }else if(e[3]==="pattern-omega"){
+
+        pattern=`
+            <div class="omega"></div>
+        `;
+
+    }else if(e[3]==="pattern-quazar"){
+
+        pattern=`
+            <div class="beam"></div>
+        `;
+
+    }else if(e[3]==="pattern-nova"){
+
+        pattern=`
+            <div class="nova"></div>
+        `;
+
+    }else if(e[3]==="pattern-aurora"){
+
+        pattern=`
+            <div class="aurora"></div>
+        `;
+
+    }else if(e[3]==="pattern-photon"){
+
+        pattern=`
+            <div class="photon"></div>
+        `;
+
+    }else if(e[3]==="pattern-singularity"){
+
+        pattern=`
+            <div class="singularity"></div>
+        `;
+
+    }else if(e[3]==="pattern-magnetar"){
+
+        pattern=`
+            <div class="magnetar"></div>
+        `;
+
+    }else if(e[3]==="pattern-void"){
+
+        pattern=`
+            <div class="void"></div>
+        `;
+
+    }else if(e[3]==="pattern-nebula"){
+
+        pattern=`
+            <div class="nebula"></div>
+        `;
+
+    }else if(e[3]==="pattern-cosmic"){
+
+        pattern=`
+            <div class="cosmic"></div>
+        `;
+
+    }else{
+
+        pattern=`
+            <div class="fire"></div>
+        `;
+    }
+
+
+    card.innerHTML=`
+
+        <h2>
+        ${e[0]}
+        ENGINE ${String(i+1).padStart(2,"0")}
+        — ${e[1]}
+        </h2>
+
+        <p>
+        ${e[4]}
+        <br><br>
+        <strong style="color:${e[2]}">
+        UNIQUE PROPULSION PATTERN
+        </strong>
+        </p>
+
+        <div class="visual">
+
+            <div class="nozzle"></div>
+
+            ${pattern}
+
+            ${
+                e[3].includes("pattern-")
+                &&
+                ![
+                    "pattern-dna",
+                    "pattern-pulse",
+                    "pattern-speed",
+                    "pattern-vortex",
+                    "pattern-particles",
+                    "pattern-wave",
+                    "pattern-fusion",
+                    "pattern-rays",
+                    "pattern-alpha",
+                    "pattern-beta",
+                    "pattern-omega",
+                    "pattern-quazar",
+                    "pattern-nova",
+                    "pattern-aurora",
+                    "pattern-photon",
+                    "pattern-singularity",
+                    "pattern-magnetar",
+                    "pattern-void",
+                    "pattern-nebula",
+                    "pattern-cosmic"
+                ].includes(e[3])
+                ?
+                `<div class="fire"></div>`
+                :
+                ""
+            }
+
+        </div>
+
+        <button onclick="start(${i})">
+        START ${e[1]}
+        </button>
+
+        <button onclick="boost(${i})">
+        ⚡ BOOST ${e[1]}
+        </button>
+
+        <button
+        class="stop"
+        onclick="stop(${i})">
+        STOP ENGINE
+        </button>
+    `;
+
+    grid.appendChild(card);
+});
+
+
+/* =====================================================
+CONTROLS
+===================================================== */
+
+function start(i){
+
+    states[i].running=true;
+    states[i].boost=false;
+    states[i].power=50;
+
+    update(i);
+
+    status(
+        `ENGINE ${i+1} — ${data[i][1]} ONLINE`,
+        "good"
+    );
+}
+
+
+function boost(i){
+
+    states[i].running=true;
+    states[i].boost=true;
+    states[i].power=100;
+
+    update(i);
+
+    status(
+        `ENGINE ${i+1} — ${data[i][1]} MAXIMUM POWER`,
+        "warn"
+    );
+}
+
+
+function stop(i){
+
+    states[i].running=false;
+    states[i].boost=false;
+    states[i].power=0;
+
+    update(i);
+
+    status(
+        `ENGINE ${i+1} OFFLINE`,
+        "good"
+    );
+}
+
+
+function update(i){
+
+    const card=
+        document.getElementById(
+            "engine-"+i
+        );
+
+    card.classList.toggle(
+        "active",
+        states[i].running
+    );
+
+    card.classList.toggle(
+        "boost",
+        states[i].boost
+    );
+}
+
+
+function startAll(){
+
+    states.forEach((s,i)=>{
+
+        s.running=true;
+        s.boost=false;
+        s.power=50;
+
+        update(i);
+    });
+
+    status(
+        "ALL 24 ENGINES ONLINE",
+        "good"
+    );
+}
+
+
+function boostAll(){
+
+    states.forEach((s,i)=>{
+
+        s.running=true;
+        s.boost=true;
+        s.power=100;
+
+        update(i);
+    });
+
+    status(
+        "ALL 24 ENGINES AT MAXIMUM POWER",
+        "warn"
+    );
+}
+
+
+function stopAll(){
+
+    states.forEach((s,i)=>{
+
+        s.running=false;
+        s.boost=false;
+        s.power=0;
+
+        update(i);
+    });
+
+    status(
+        "ALL 24 ENGINES STOPPED",
+        "good"
+    );
+}
+
+
+function emergency(){
+
+    stopAll();
+
+    status(
+        "🚨 EMERGENCY PROPULSION SHUTDOWN",
+        "danger"
+    );
+}
+
+
+function status(text,type){
+
+    const el=
+        document.getElementById("status");
+
+    el.textContent=text;
+
+    el.className=type;
+}
+
+
+/* =====================================================
+TELEMETRY
+===================================================== */
+
+function telemetry(){
+
+    let active=0;
+    let thrust=0;
+    let temp=20;
+    let energy=0;
+    let fuel=0;
+    let rpm=0;
+
+    states.forEach(s=>{
+
+        if(s.running)
+            active++;
+
+        thrust+=s.power*12;
+
+        temp+=s.power*10;
+
+        energy+=s.power*.5;
+
+        fuel+=s.power*.6;
+
+        rpm+=s.power*85;
+    });
+
+    document.getElementById("active")
+        .textContent=
+        active+" / 24";
+
+    document.getElementById("thrust")
+        .textContent=
+        Math.round(thrust)+" kN";
+
+    document.getElementById("temp")
+        .textContent=
+        Math.round(temp)+" °C";
+
+    document.getElementById("energy")
+        .textContent=
+        Math.min(100,energy).toFixed(0)+"%";
+
+    document.getElementById("fuel")
+        .textContent=
+        fuel.toFixed(1)+" kg/s";
+
+    document.getElementById("rpm")
+        .textContent=
+        Math.round(rpm);
+
+    document.getElementById("warp")
+        .textContent=
+        Math.min(100,active*4)+"%";
+
+    document.getElementById("plasma")
+        .textContent=
+        Math.min(100,active*5)+"%";
+}
+
+
+/* =====================================================
+SPACE
+===================================================== */
+
+const canvas=
+document.getElementById("space");
+
+const ctx=
+canvas.getContext("2d");
+
+let W,H;
+
+function resize(){
+
+    W=canvas.clientWidth;
+    H=canvas.clientHeight;
+
+    const dpr=
+        window.devicePixelRatio||1;
+
+    canvas.width=W*dpr;
+    canvas.height=H*dpr;
+
+    ctx.setTransform(
+        dpr,0,0,dpr,0,0
+    );
+}
+
+window.addEventListener(
+    "resize",
+    resize
+);
+
+
+const stars=[];
+
+for(let i=0;i<450;i++){
+
+    stars.push({
+
+        x:Math.random(),
+        y:Math.random(),
+
+        size:
+            Math.random()*2,
+
+        speed:
+            Math.random()*.5+.1
+    });
+}
+
+
+/* =====================================================
+MARS
+===================================================== */
+
+function mars(){
+
+    const r=
+        Math.min(
+            150,
+            W*.13
+        );
+
+    const x=
+        W-r-40;
+
+    const y=160;
+
+    const g=
+        ctx.createRadialGradient(
+            x-r*.4,
+            y-r*.4,
+            5,
+            x,
+            y,
+            r
+        );
+
+    g.addColorStop(
+        0,
+        "#ffad7b"
+    );
+
+    g.addColorStop(
+        .5,
+        "#c4553d"
+    );
+
+    g.addColorStop(
+        1,
+        "#35100d"
+    );
+
+    ctx.fillStyle=g;
+
+    ctx.beginPath();
+
+    ctx.arc(
+        x,
+        y,
+        r,
+        0,
+        Math.PI*2
+    );
+
+    ctx.fill();
+}
+
+
+/* =====================================================
+ROCKET
+===================================================== */
+
+function rocket(){
+
+    const x=W/2;
+    const y=H/2;
+
+    ctx.save();
+
+    ctx.translate(x,y);
+
+    const body=
+        ctx.createLinearGradient(
+            -65,0,
+            65,0
+        );
+
+    body.addColorStop(0,"#30383b");
+    body.addColorStop(.3,"#e9eded");
+    body.addColorStop(.5,"#687278");
+    body.addColorStop(.7,"#edf0f0");
+    body.addColorStop(1,"#30383b");
+
+    ctx.fillStyle=body;
+
+    ctx.beginPath();
+
+    ctx.roundRect(
+        -65,
+        -180,
+        130,
+        360,
+        25
+    );
+
+    ctx.fill();
+
+    /* nose */
+
+    ctx.fillStyle="#abb4b8";
+
+    ctx.beginPath();
+
+    ctx.moveTo(-65,-180);
+
+    ctx.quadraticCurveTo(
+        0,-260,
+        65,-180
+    );
+
+    ctx.closePath();
+
+    ctx.fill();
+
+    /* window */
+
+    ctx.fillStyle="#061b24";
+
+    ctx.strokeStyle="#71edff";
+
+    ctx.lineWidth=4;
+
+    ctx.beginPath();
+
+    ctx.arc(
+        0,
+        -110,
+        30,
+        0,
+        Math.PI*2
+    );
+
+    ctx.fill();
+
+    ctx.stroke();
+
+    /* wings */
+
+    ctx.fillStyle="#59646a";
+
+    ctx.beginPath();
+
+    ctx.moveTo(-65,60);
+    ctx.lineTo(-145,145);
+    ctx.lineTo(-65,125);
+    ctx.closePath();
+
+    ctx.fill();
+
+    ctx.beginPath();
+
+    ctx.moveTo(65,60);
+    ctx.lineTo(145,145);
+    ctx.lineTo(65,125);
+    ctx.closePath();
+
+    ctx.fill();
+
+    /* six visual exhausts */
+
+    const active=
+        states.filter(
+            s=>s.running
+        ).length;
+
+    for(let i=0;i<6;i++){
+
+        const ex=
+            -55+i*22;
+
+        ctx.fillStyle="#252b2f";
+
+        ctx.beginPath();
+
+        ctx.arc(
+            ex,
+            180,
+            12,
+            0,
+            Math.PI*2
+        );
+
+        ctx.fill();
+
+        if(active){
+
+            const g=
+                ctx.createLinearGradient(
+                    ex,
+                    190,
+                    ex,
+                    340
+                );
+
+            g.addColorStop(
+                0,
+                "#fff"
+            );
+
+            g.addColorStop(
+                .25,
+                "#ffe23d"
+            );
+
+            g.addColorStop(
+                .55,
+                "#ff3c20"
+            );
+
+            g.addColorStop(
+                1,
+                "transparent"
+            );
+
+            ctx.fillStyle=g;
+
+            ctx.beginPath();
+
+            ctx.moveTo(
+                ex-9,
+                188
+            );
+
+            ctx.lineTo(
+                ex+9,
+                188
+            );
+
+            ctx.lineTo(
+                ex,
+                300+
+                Math.random()*80
+            );
+
+            ctx.closePath();
+
+            ctx.fill();
+        }
+    }
+
+    ctx.restore();
+}
+
+
+/* =====================================================
+ANIMATION
+===================================================== */
+
+function animate(){
+
+    const bg=
+        ctx.createRadialGradient(
+            W/2,
+            H/2,
+            10,
+            W/2,
+            H/2,
+            W
+        );
+
+    bg.addColorStop(
+        0,
+        "#153a45"
+    );
+
+    bg.addColorStop(
+        .5,
+        "#071217"
+    );
+
+    bg.addColorStop(
+        1,
+        "#010204"
+    );
+
+    ctx.fillStyle=bg;
+
+    ctx.fillRect(
+        0,
+        0,
+        W,
+        H
+    );
+
+
+    stars.forEach(s=>{
+
+        s.y+=
+            s.speed*.0007;
+
+        if(s.y>1)
+            s.y=0;
+
+        ctx.globalAlpha=
+            .3+
+            Math.sin(
+                performance.now()/500+
+                s.x*20
+            )*.3;
+
+        ctx.fillStyle="#fff";
+
+        ctx.fillRect(
+            s.x*W,
+            s.y*H,
+            s.size,
+            s.size
+        );
+    });
+
+    ctx.globalAlpha=1;
+
+    mars();
+
+    rocket();
+
+    telemetry();
+
+    requestAnimationFrame(
+        animate
+    );
+}
+
+resize();
+
+animate();
+
+</script>
+
+</body>
+</html>
